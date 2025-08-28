@@ -12,8 +12,17 @@
     <div class="container">
         <!-- Header -->
         <header class="main-header">
-            <h1><i class="fas fa-atom"></i> Quantum Random Number Generator</h1>
-            <p>Visual Code Builder with Drag & Drop</p>
+            <div class="header-content">
+                <div class="header-title">
+                    <h1><i class="fas fa-atom"></i> Quantum Random Number Generator</h1>
+                    <p>Visual Code Builder with Drag & Drop</p>
+                </div>
+                <div class="header-controls">
+                    <button id="themeToggle" class="theme-toggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
         </header>
 
         <div class="main-content">
@@ -154,9 +163,74 @@ import base64
         <svg id="connectionLines" class="connection-lines">
             <!-- Dynamic connections will be drawn here -->
         </svg>
+
+        <!-- Minimap -->
+        <div class="minimap" id="minimap">
+            <div class="minimap-header">
+                <i class="fas fa-map"></i>
+                <span>Minimap</span>
+                <button class="minimap-toggle" id="minimapToggle">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+            <div class="minimap-content" id="minimapContent">
+                <!-- Minimap blocks will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Floating Action Button -->
+        <div class="fab-container">
+            <button class="fab main-fab" id="mainFab">
+                <i class="fas fa-plus"></i>
+            </button>
+            <div class="fab-menu" id="fabMenu">
+                <button class="fab fab-item" id="autoArrange" title="Auto Arrange">
+                    <i class="fas fa-object-group"></i>
+                </button>
+                <button class="fab fab-item" id="zoomFit" title="Zoom to Fit">
+                    <i class="fas fa-expand-arrows-alt"></i>
+                </button>
+                <button class="fab fab-item" id="exportImage" title="Export as Image">
+                    <i class="fas fa-camera"></i>
+                </button>
+                <button class="fab fab-item" id="shareCode" title="Share Code">
+                    <i class="fas fa-share-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Connection Mode Indicator -->
+        <div class="connection-mode" id="connectionMode" style="display: none;">
+            <i class="fas fa-link"></i>
+            <span>Connection Mode: Click output → input to connect</span>
+            <button class="btn btn-sm" id="cancelConnection">Cancel</button>
+        </div>
+
+        <!-- Block Search -->
+        <div class="block-search" id="blockSearch">
+            <input type="text" placeholder="Search blocks... (Ctrl+K)" id="searchInput">
+            <div class="search-results" id="searchResults"></div>
+        </div>
+
+        <!-- Performance Monitor -->
+        <div class="performance-monitor" id="perfMonitor">
+            <div class="perf-item">
+                <span>Blocks: </span>
+                <span id="blockCount">0</span>
+            </div>
+            <div class="perf-item">
+                <span>Connections: </span>
+                <span id="connectionCount">0</span>
+            </div>
+            <div class="perf-item">
+                <span>FPS: </span>
+                <span id="fpsCounter">60</span>
+            </div>
+        </div>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.5.0/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
