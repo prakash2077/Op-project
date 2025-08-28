@@ -30,54 +30,32 @@
             <div class="panel palette-panel">
                 <h2><i class="fas fa-puzzle-piece"></i> Function Blocks</h2>
                 
-                <div class="category">
-                    <h3>Quantum Functions</h3>
-                    <div class="block-palette">
-                        <div class="function-block" draggable="true" data-type="get_random_bytes">
-                            <i class="fas fa-dice"></i>
-                            <span>Random Bytes</span>
-                        </div>
-                        
-                        <div class="function-block" draggable="true" data-type="get_random_uuid">
-                            <i class="fas fa-fingerprint"></i>
-                            <span>Random UUID</span>
-                        </div>
-                        
-                        <div class="function-block" draggable="true" data-type="get_random_string">
-                            <i class="fas fa-font"></i>
-                            <span>Random String</span>
-                        </div>
-                        
-                        <div class="function-block" draggable="true" data-type="get_random_bits">
-                            <i class="fas fa-binary"></i>
-                            <span>Random Bits</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="category">
-                    <h3>Utility Functions</h3>
-                    <div class="block-palette">
-                        <div class="function-block" draggable="true" data-type="to_hex">
-                            <i class="fas fa-hashtag"></i>
-                            <span>To Hex</span>
-                        </div>
-                        
-                        <div class="function-block" draggable="true" data-type="to_base64">
-                            <i class="fas fa-code"></i>
-                            <span>To Base64</span>
-                        </div>
-                        
-                        <div class="function-block" draggable="true" data-type="print">
-                            <i class="fas fa-print"></i>
-                            <span>Print Output</span>
-                        </div>
-                        
-                        <div class="function-block" draggable="true" data-type="save_file">
-                            <i class="fas fa-save"></i>
-                            <span>Save to File</span>
-                        </div>
-                    </div>
+                <div class="block-dropdown-container">
+                    <label for="blockSelect">Select a function to add:</label>
+                    <select id="blockSelect" class="block-dropdown">
+                        <option value="">Choose a function...</option>
+                        <optgroup label="Quantum Random Functions">
+                            <option value="get_random_bytes" data-icon="fas fa-dice">Random Bytes</option>
+                            <option value="get_random_uuid" data-icon="fas fa-fingerprint">Random UUID</option>
+                            <option value="get_random_string" data-icon="fas fa-font">Random String</option>
+                            <option value="get_random_bits" data-icon="fas fa-binary">Random Bits</option>
+                            <option value="get_random_int" data-icon="fas fa-hashtag">Random Integer</option>
+                            <option value="get_random_float" data-icon="fas fa-percentage">Random Float</option>
+                            <option value="get_random_choice" data-icon="fas fa-random">Random Choice</option>
+                        </optgroup>
+                        <optgroup label="Data Conversion">
+                            <option value="to_hex" data-icon="fas fa-hashtag">To Hex</option>
+                            <option value="to_base64" data-icon="fas fa-code">To Base64</option>
+                            <option value="to_binary" data-icon="fas fa-binary">To Binary</option>
+                        </optgroup>
+                        <optgroup label="Output Functions">
+                            <option value="print" data-icon="fas fa-print">Print Output</option>
+                            <option value="save_file" data-icon="fas fa-save">Save to File</option>
+                        </optgroup>
+                    </select>
+                    <button id="addBlockBtn" class="btn btn-primary add-block-btn">
+                        <i class="fas fa-plus"></i> Add Block
+                    </button>
                 </div>
 
                 <div class="controls">
@@ -163,20 +141,6 @@ import base64
         <svg id="connectionLines" class="connection-lines">
             <!-- Dynamic connections will be drawn here -->
         </svg>
-
-        <!-- Minimap -->
-        <div class="minimap" id="minimap">
-            <div class="minimap-header">
-                <i class="fas fa-map"></i>
-                <span>Minimap</span>
-                <button class="minimap-toggle" id="minimapToggle">
-                    <i class="fas fa-eye"></i>
-                </button>
-            </div>
-            <div class="minimap-content" id="minimapContent">
-                <!-- Minimap blocks will be rendered here -->
-            </div>
-        </div>
 
         <!-- Floating Action Button -->
         <div class="fab-container">

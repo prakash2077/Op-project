@@ -5,7 +5,6 @@ class QuantumCodeBuilder {
         this.connections = [];
         this.blockCounter = 0;
         this.currentLanguage = 'python';
-        this.draggingBlock = null;
         this.workspace = document.getElementById('workspace');
         this.codeOutput = document.getElementById('generatedCode');
         this.executionOutput = document.getElementById('executionOutput');
@@ -23,8 +22,7 @@ class QuantumCodeBuilder {
         this.selectionBox = null;
         this.clipboardData = null;
         
-        // Minimap and viewport
-        this.minimapScale = 0.1;
+        // Viewport and scaling
         this.workspaceScale = 1;
         this.workspaceOffset = { x: 0, y: 0 };
         
@@ -53,10 +51,8 @@ class QuantumCodeBuilder {
 
     init() {
         this.setupEventListeners();
-        this.setupDragAndDrop();
         this.setupConnections();
         this.setupKeyboardShortcuts();
-        this.setupMinimap();
         this.setupPerformanceMonitor();
         this.setupThemeToggle();
         this.updateCode();
@@ -249,9 +245,9 @@ class QuantumCodeBuilder {
             this.shareCode();
         });
 
-        // Minimap toggle
-        document.getElementById('minimapToggle').addEventListener('click', () => {
-            this.toggleMinimap();
+        // Block dropdown functionality
+        document.getElementById('addBlockBtn').addEventListener('click', () => {
+            this.addBlockFromDropdown();
         });
 
         // Connection mode cancel
@@ -281,41 +277,22 @@ class QuantumCodeBuilder {
         });
     }
 
-    setupDragAndDrop() {
-        // Make function blocks draggable
-        document.querySelectorAll('.function-block').forEach(block => {
-            block.addEventListener('dragstart', (e) => {
-                this.draggingBlock = {
-                    type: e.target.dataset.type,
-                    element: e.target
-                };
-                e.dataTransfer.effectAllowed = 'copy';
-            });
-        });
+    addBlockFromDropdown() {
+        const blockSelect = document.getElementById('blockSelect');
+        const selectedType = blockSelect.value;
+        
+        if (!selectedType) {
+            this.showToast('Please select a function first', 'warning');
+            return;
+        }
 
-        // Workspace drop handling
-        this.workspace.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            e.dataTransfer.dropEffect = 'copy';
-            document.querySelector('.drop-zone')?.classList.add('drag-over');
-        });
-
-        this.workspace.addEventListener('dragleave', (e) => {
-            if (!this.workspace.contains(e.relatedTarget)) {
-                document.querySelector('.drop-zone')?.classList.remove('drag-over');
-            }
-        });
-
-        this.workspace.addEventListener('drop', (e) => {
-            e.preventDefault();
-            document.querySelector('.drop-zone')?.classList.remove('drag-over');
-            
-            if (this.draggingBlock) {
-                // Always create blocks in vertical sequence, ignore x/y from drop
-                this.createBlock(this.draggingBlock.type);
-                this.draggingBlock = null;
-            }
-        });
+        // Create the block using the existing createBlock function
+        this.createBlock(selectedType);
+        
+        // Reset the dropdown
+        blockSelect.value = '';
+        
+        this.showToast(`Added ${this.getBlockConfig(selectedType).name} block`, 'success');
     }
 
     setupConnections() {
@@ -384,29 +361,6 @@ class QuantumCodeBuilder {
         });
     }
 
-    setupMinimap() {
-        const minimap = document.getElementById('minimap');
-        const minimapContent = document.getElementById('minimapContent');
-        
-        // Make minimap draggable for viewport navigation
-        let isDraggingMinimap = false;
-        
-        minimapContent.addEventListener('mousedown', (e) => {
-            isDraggingMinimap = true;
-            this.updateViewportFromMinimap(e);
-        });
-        
-        document.addEventListener('mousemove', (e) => {
-            if (isDraggingMinimap) {
-                this.updateViewportFromMinimap(e);
-            }
-        });
-        
-        document.addEventListener('mouseup', () => {
-            isDraggingMinimap = false;
-        });
-    }
-
     setupPerformanceMonitor() {
         // Show performance monitor in debug mode
         if (window.location.search.includes('debug=true')) {
@@ -430,7 +384,6 @@ class QuantumCodeBuilder {
 
             // Update animations
             this.updateConnectionAnimations();
-            this.updateMinimap();
             
             // Performance optimized drawing
             this.performDraw();
@@ -841,6 +794,7 @@ class QuantumCodeBuilder {
 
     getBlockCategory(type) {
         if (type.startsWith('get_random')) return 'quantum';
+        if (['to_hex', 'to_base64', 'to_binary'].includes(type)) return 'conversion';
         if (['print', 'save_file'].includes(type)) return 'output';
         return 'utility';
     }
@@ -1121,8 +1075,12 @@ class QuantumCodeBuilder {
             'get_random_uuid': { name: 'Random UUID', icon: 'fas fa-fingerprint' },
             'get_random_string': { name: 'Random String', icon: 'fas fa-font' },
             'get_random_bits': { name: 'Random Bits', icon: 'fas fa-binary' },
+            'get_random_int': { name: 'Random Integer', icon: 'fas fa-hashtag' },
+            'get_random_float': { name: 'Random Float', icon: 'fas fa-percentage' },
+            'get_random_choice': { name: 'Random Choice', icon: 'fas fa-random' },
             'to_hex': { name: 'To Hex', icon: 'fas fa-hashtag' },
             'to_base64': { name: 'To Base64', icon: 'fas fa-code' },
+            'to_binary': { name: 'To Binary', icon: 'fas fa-binary' },
             'print': { name: 'Print Output', icon: 'fas fa-print' },
             'save_file': { name: 'Save to File', icon: 'fas fa-save' }
         };
@@ -1135,8 +1093,12 @@ class QuantumCodeBuilder {
             'get_random_uuid': {},
             'get_random_string': { length: 16, charset: 'alphanumeric' },
             'get_random_bits': { length: 256 },
+            'get_random_int': { min: 1, max: 100 },
+            'get_random_float': { min: 0.0, max: 1.0 },
+            'get_random_choice': { options: 'apple,banana,cherry' },
             'to_hex': { input: '' },
             'to_base64': { input: '' },
+            'to_binary': { input: '' },
             'print': { input: '', message: 'Result:' },
             'save_file': { input: '', filename: 'output.txt' }
         };
@@ -1149,8 +1111,12 @@ class QuantumCodeBuilder {
             'get_random_uuid': `random_uuid_${this.blockCounter}`,
             'get_random_string': `random_string_${this.blockCounter}`,
             'get_random_bits': `random_bits_${this.blockCounter}`,
+            'get_random_int': `random_int_${this.blockCounter}`,
+            'get_random_float': `random_float_${this.blockCounter}`,
+            'get_random_choice': `random_choice_${this.blockCounter}`,
             'to_hex': `hex_value_${this.blockCounter}`,
             'to_base64': `b64_value_${this.blockCounter}`,
+            'to_binary': `binary_value_${this.blockCounter}`,
             'print': '',
             'save_file': ''
         };
@@ -1251,6 +1217,59 @@ class QuantumCodeBuilder {
                     </div>
                 `;
                 break;
+                
+            case 'get_random_int':
+                html += `
+                    <div class="block-param">
+                        <label>Min:</label>
+                        <input type="number" value="${params.min}" 
+                               onchange="quantumBuilder.updateBlockParam('${blockData.id}', 'min', parseInt(this.value))">
+                    </div>
+                    <div class="block-param">
+                        <label>Max:</label>
+                        <input type="number" value="${params.max}" 
+                               onchange="quantumBuilder.updateBlockParam('${blockData.id}', 'max', parseInt(this.value))">
+                    </div>
+                `;
+                break;
+                
+            case 'get_random_float':
+                html += `
+                    <div class="block-param">
+                        <label>Min:</label>
+                        <input type="number" step="0.01" value="${params.min}" 
+                               onchange="quantumBuilder.updateBlockParam('${blockData.id}', 'min', parseFloat(this.value))">
+                    </div>
+                    <div class="block-param">
+                        <label>Max:</label>
+                        <input type="number" step="0.01" value="${params.max}" 
+                               onchange="quantumBuilder.updateBlockParam('${blockData.id}', 'max', parseFloat(this.value))">
+                    </div>
+                `;
+                break;
+                
+            case 'get_random_choice':
+                html += `
+                    <div class="block-param">
+                        <label>Options (comma-separated):</label>
+                        <input type="text" value="${params.options}" 
+                               onchange="quantumBuilder.updateBlockParam('${blockData.id}', 'options', this.value)">
+                    </div>
+                `;
+                break;
+                
+            case 'to_binary':
+                const binaryVars = this.getAvailableVariables(blockData.id);
+                html += `
+                    <div class="block-param">
+                        <label>Input:</label>
+                        <select onchange="quantumBuilder.updateBlockParam('${blockData.id}', 'input', this.value)">
+                            <option value="">Select variable...</option>
+                            ${binaryVars.map(v => `<option value="${v}" ${params.input === v ? 'selected' : ''}>${v}</option>`).join('')}
+                        </select>
+                    </div>
+                `;
+                break;
         }
 
         return html;
@@ -1263,7 +1282,7 @@ class QuantumCodeBuilder {
     }
 
     needsInput(type) {
-        return ['to_hex', 'to_base64', 'print', 'save_file'].includes(type);
+        return ['to_hex', 'to_base64', 'to_binary', 'print', 'save_file'].includes(type);
     }
 
     hasOutput(type) {
@@ -1393,6 +1412,7 @@ import base64
 
         let code = `# Generated Quantum Random Number Code
 from qrngtools import get_random_bytes, get_random_uuid, get_random_string, get_random_bits
+import random
 import binascii
 import base64
 
@@ -1416,6 +1436,19 @@ import base64
                     code += `${block.variableName} = get_random_bits(${block.params.length})\n`;
                     break;
                     
+                case 'get_random_int':
+                    code += `${block.variableName} = random.randint(${block.params.min}, ${block.params.max})\n`;
+                    break;
+                    
+                case 'get_random_float':
+                    code += `${block.variableName} = random.uniform(${block.params.min}, ${block.params.max})\n`;
+                    break;
+                    
+                case 'get_random_choice':
+                    const choices = block.params.options.split(',').map(s => s.trim()).filter(s => s);
+                    code += `${block.variableName} = random.choice([${choices.map(c => `'${c}'`).join(', ')}])\n`;
+                    break;
+                    
                 case 'to_hex':
                     if (block.params.input) {
                         code += `${block.variableName} = binascii.hexlify(${block.params.input}).decode()\n`;
@@ -1425,6 +1458,12 @@ import base64
                 case 'to_base64':
                     if (block.params.input) {
                         code += `${block.variableName} = base64.b64encode(${block.params.input}).decode()\n`;
+                    }
+                    break;
+                    
+                case 'to_binary':
+                    if (block.params.input) {
+                        code += `${block.variableName} = bin(int.from_bytes(${block.params.input}, 'big'))\n`;
                     }
                     break;
                     
@@ -1681,51 +1720,6 @@ import base64
                 setTimeout(() => line.style.strokeWidth = '3', 100);
             }
         });
-    }
-
-    updateMinimap() {
-        const minimapContent = document.getElementById('minimapContent');
-        if (!minimapContent || document.getElementById('minimap').classList.contains('collapsed')) return;
-        
-        // Clear existing minimap blocks
-        minimapContent.innerHTML = '';
-        
-        // Calculate minimap scale
-        const workspaceRect = this.workspace.getBoundingClientRect();
-        const minimapRect = minimapContent.getBoundingClientRect();
-        const scaleX = minimapRect.width / workspaceRect.width;
-        const scaleY = minimapRect.height / workspaceRect.height;
-        const scale = Math.min(scaleX, scaleY, 0.1);
-        
-        // Add minimap blocks
-        this.blocks.forEach(block => {
-            const minimapBlock = document.createElement('div');
-            minimapBlock.className = 'minimap-block';
-            minimapBlock.style.left = `${block.x * scale}px`;
-            minimapBlock.style.top = `${block.y * scale}px`;
-            minimapBlock.style.width = `${220 * scale}px`;
-            minimapBlock.style.height = `${120 * scale}px`;
-            
-            // Color code by block type
-            const config = this.getBlockConfig(block.type);
-            if (this.needsInput(block.type)) {
-                minimapBlock.style.background = 'var(--accent-secondary)';
-            } else if (block.type.startsWith('get_')) {
-                minimapBlock.style.background = 'var(--accent-primary)';
-            } else {
-                minimapBlock.style.background = 'var(--success)';
-            }
-            
-            minimapContent.appendChild(minimapBlock);
-        });
-    }
-
-    toggleMinimap() {
-        const minimap = document.getElementById('minimap');
-        minimap.classList.toggle('collapsed');
-        
-        const icon = document.getElementById('minimapToggle').querySelector('i');
-        icon.className = minimap.classList.contains('collapsed') ? 'fas fa-eye-slash' : 'fas fa-eye';
     }
 
     toggleFabMenu() {

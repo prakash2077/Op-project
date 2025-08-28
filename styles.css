@@ -219,40 +219,59 @@ body {
     gap: 0.375rem;
 }
 
-.function-block {
+/* Block Dropdown Container */
+.block-dropdown-container {
+    padding: 1rem;
     background: var(--bg-primary);
-    color: var(--text-primary);
-    padding: 0.625rem 0.75rem;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-medium);
-    cursor: grab;
-    user-select: none;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 500;
-    font-size: 0.8rem;
-    box-shadow: var(--shadow-sm);
+    margin-bottom: 1rem;
 }
 
-.function-block:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--accent-primary);
-    background: var(--bg-tertiary);
-}
-
-.function-block:active {
-    cursor: grabbing;
-    transform: scale(0.98) translateY(0);
-}
-
-.function-block i {
+.block-dropdown-container label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
     font-size: 0.875rem;
-    color: var(--accent-primary);
-    width: 14px;
-    text-align: center;
+}
+
+.block-dropdown {
+    width: 100%;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-sm);
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.block-dropdown:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 2px var(--accent-primary)20;
+}
+
+.block-dropdown option {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    padding: 0.5rem;
+}
+
+.block-dropdown optgroup {
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.add-block-btn {
+    width: 100%;
+    justify-content: center;
+    gap: 0.5rem;
 }
 
 /* Workspace Panel - Clean & Spacious */
@@ -758,79 +777,6 @@ body {
 .connection-point.connecting {
     animation: pulse 1s infinite;
     background: var(--warning);
-}
-
-/* Minimap */
-.minimap {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 200px;
-    height: 150px;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    z-index: 1000;
-    overflow: hidden;
-    transition: all 0.3s ease;
-}
-
-.minimap.collapsed {
-    height: 40px;
-}
-
-.minimap-header {
-    background: var(--bg-tertiary);
-    padding: 0.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.8rem;
-    font-weight: 600;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.minimap-toggle {
-    background: none;
-    border: none;
-    color: var(--text-secondary);
-    cursor: pointer;
-    padding: 0.25rem;
-    border-radius: 4px;
-    transition: all 0.2s ease;
-}
-
-.minimap-toggle:hover {
-    background: var(--border-color);
-    color: var(--text-primary);
-}
-
-.minimap-content {
-    padding: 0.5rem;
-    position: relative;
-    height: calc(100% - 40px);
-    background: var(--bg-primary);
-    overflow: hidden;
-}
-
-.minimap-block {
-    position: absolute;
-    background: var(--accent-primary);
-    border-radius: 2px;
-    opacity: 0.8;
-    transition: all 0.2s ease;
-}
-
-.minimap-block:hover {
-    opacity: 1;
-    transform: scale(1.1);
-}
-
-.minimap-viewport {
-    position: absolute;
-    border: 2px solid var(--accent-secondary);
-    background: rgba(59, 130, 246, 0.1);
-    pointer-events: none;
 }
 
 /* Modern Floating Action Button */
@@ -1493,11 +1439,6 @@ body {
     .main-content {
         grid-template-columns: 250px 1fr 350px;
     }
-    
-    .minimap {
-        width: 150px;
-        height: 120px;
-    }
 }
 
 @media (max-width: 768px) {
@@ -1512,10 +1453,6 @@ body {
     
     .workspace {
         min-height: 300px;
-    }
-    
-    .minimap {
-        display: none;
     }
     
     .fab-container {
