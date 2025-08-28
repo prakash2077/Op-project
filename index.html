@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Random Number Generator - Visual Code Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="main-header">
+            <h1><i class="fas fa-atom"></i> Quantum Random Number Generator</h1>
+            <p>Visual Code Builder with Drag & Drop</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel - Block Palette -->
+            <div class="panel palette-panel">
+                <h2><i class="fas fa-puzzle-piece"></i> Function Blocks</h2>
+                
+                <div class="category">
+                    <h3>Quantum Functions</h3>
+                    <div class="block-palette">
+                        <div class="function-block" draggable="true" data-type="get_random_bytes">
+                            <i class="fas fa-dice"></i>
+                            <span>Random Bytes</span>
+                        </div>
+                        
+                        <div class="function-block" draggable="true" data-type="get_random_uuid">
+                            <i class="fas fa-fingerprint"></i>
+                            <span>Random UUID</span>
+                        </div>
+                        
+                        <div class="function-block" draggable="true" data-type="get_random_string">
+                            <i class="fas fa-font"></i>
+                            <span>Random String</span>
+                        </div>
+                        
+                        <div class="function-block" draggable="true" data-type="get_random_bits">
+                            <i class="fas fa-binary"></i>
+                            <span>Random Bits</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <h3>Utility Functions</h3>
+                    <div class="block-palette">
+                        <div class="function-block" draggable="true" data-type="to_hex">
+                            <i class="fas fa-hashtag"></i>
+                            <span>To Hex</span>
+                        </div>
+                        
+                        <div class="function-block" draggable="true" data-type="to_base64">
+                            <i class="fas fa-code"></i>
+                            <span>To Base64</span>
+                        </div>
+                        
+                        <div class="function-block" draggable="true" data-type="print">
+                            <i class="fas fa-print"></i>
+                            <span>Print Output</span>
+                        </div>
+                        
+                        <div class="function-block" draggable="true" data-type="save_file">
+                            <i class="fas fa-save"></i>
+                            <span>Save to File</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-danger" id="clearAll">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                    <button class="btn btn-success" id="runCode">
+                        <i class="fas fa-play"></i> Run Code
+                    </button>
+                </div>
+            </div>
+
+            <!-- Center Panel - Workspace -->
+            <div class="panel workspace-panel">
+                <h2><i class="fas fa-project-diagram"></i> Workspace</h2>
+                <div class="workspace" id="workspace">
+                    <div class="drop-zone">
+                        <i class="fas fa-hand-paper"></i>
+                        <p>Drag blocks here to build your quantum code</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Code Output -->
+            <div class="panel code-panel">
+                <h2><i class="fas fa-code"></i> Generated Code</h2>
+                
+                <div class="code-tabs">
+                    <button class="tab-btn active" data-tab="python">Python</button>
+                    <button class="tab-btn" data-tab="javascript">JavaScript</button>
+                </div>
+
+                <div class="code-container">
+                    <pre id="generatedCode" class="code-output">
+# Quantum Random Number Generator
+# Drag blocks to generate code automatically
+
+from qrngtools import *
+import binascii
+import base64
+
+# Your code will appear here...
+                    </pre>
+                </div>
+
+                <div class="code-actions">
+                    <button class="btn btn-primary" id="copyCode">
+                        <i class="fas fa-copy"></i> Copy Code
+                    </button>
+                    <button class="btn btn-primary" id="downloadCode">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+
+                <!-- Execution Output -->
+                <div class="execution-panel">
+                    <h3><i class="fas fa-terminal"></i> Execution Output</h3>
+                    <div id="executionOutput" class="execution-output">
+                        Ready to execute code...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block Configuration Modal -->
+        <div id="configModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Configure Block</h3>
+                    <span class="close" id="closeModal">&times;</span>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancelConfig">Cancel</button>
+                    <button class="btn btn-primary" id="saveConfig">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Connection Lines SVG -->
+        <svg id="connectionLines" class="connection-lines">
+            <!-- Dynamic connections will be drawn here -->
+        </svg>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.5.0/axios.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

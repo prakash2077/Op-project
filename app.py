@@ -36,6 +36,7 @@ if len(BIP39_WORDLIST) < 2048:
 
 # --- HOMEPAGE ---
 st.set_page_config(page_title="Quantum Wallet Generator", page_icon="🪐", layout="wide")
+
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;700&display=swap');
@@ -43,6 +44,56 @@ html, body, .stApp {
     background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%) !important;
     color: #fff !important;
     font-family: 'Roboto', Arial, sans-serif;
+}
+.navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 64px;
+    background: rgba(10, 20, 40, 0.98);
+    box-shadow: 0 2px 16px #00eaff33;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5em;
+    border-bottom: 2px solid #00eaff44;
+}
+.navbar-title {
+    font-family: 'Orbitron', Arial, sans-serif;
+    font-size: 2em;
+    color: #00eaff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px #00eaff;
+    display: flex;
+    align-items: center;
+}
+.navbar-links {
+    display: flex;
+    gap: 2em;
+}
+.navbar-link {
+    color: #b2f7ef;
+    font-size: 1.1em;
+    font-family: 'Orbitron', Arial, sans-serif;
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+}
+.navbar-link:hover {
+    color: #fff;
+}
+.navbar-link:after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: #00eaff;
+    transition: width .2s;
+    position: absolute;
+    bottom: -4px; left: 0;
+}
+.navbar-link:hover:after {
+    width: 100%;
 }
 .main-header {
     font-family: 'Orbitron', Arial, sans-serif;
@@ -54,6 +105,7 @@ html, body, .stApp {
     margin-bottom: 0.2em;
     text-align: center;
     animation: fadeInDown 1.2s;
+    margin-top: 80px;
 }
 .main-subtitle {
     font-size: 1.3em;
@@ -145,6 +197,14 @@ html, body, .stApp {
     100% { opacity: 1; transform: translateY(0); }
 }
 </style>
+<div class="navbar">
+    <div class="navbar-title">🪐 Quantum Wallet</div>
+    <div class="navbar-links">
+        <a class="navbar-link" href="#Generate_Wallet">Generate</a>
+        <a class="navbar-link" href="#Advanced_Features">Advanced</a>
+        <a class="navbar-link" href="#Learn_More">Learn</a>
+    </div>
+</div>
 """, unsafe_allow_html=True)
 
 st.markdown('<div class="main-header">🪐 Quantum-Secure Blockchain Wallet Generator</div>', unsafe_allow_html=True)
